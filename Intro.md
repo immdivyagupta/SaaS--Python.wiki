@@ -4,7 +4,7 @@
 
 *  Subhangi Asati
 *  Savi Goyal
-*  Divya Gupta
+*  Divya Gupta (Scrum Leader)
 *  Pujitha Koneru
 *  Shreya Bhikhabhai Prajapati
 *  Apurva Shah
