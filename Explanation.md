@@ -1,4 +1,4 @@
-**Project Description:** Exercise using Software as a Service: Python Google Cloud Vision sample for Google App Engine Flexible Environment for Label Detection
+## Project Description: Exercise using Software as a Service: Python Google Cloud Vision sample for Google App Engine Flexible Environment for Label Detection
 
 
 * Step 1: Sign in to Cloud Console and create a new project. Remember the project ID, a unique name across all Google Cloud projects, as it will be referred to later in this codelab as PROJECT_ID.
@@ -31,19 +31,43 @@
 * Step 6: Then we have to authorize API requests. For this, we can use gcloud commands in cloud shells. First you 
   will set an environment variable with your PROJECT_ID which you will use throughout this codelab:
   
-  export PROJECT_ID=$(gcloud config get-value core/project)
+  $ export PROJECT_ID=$(gcloud config get-value core/project)
 
   Next, you will create a new service account to access the Vision API by using:
 
-  gcloud iam service-accounts create my-vision-sa \
+  $ gcloud iam service-accounts create my-vision-sa \
   --display-name "my vision service account"
 
   Next, you will create the private key credentials that your Python code will use to log in as your new service 
   account. Create these credentials and save it as JSON file ~/key.json by using the following command:
 
-  gcloud iam service-accounts keys create ~/key.json \
+  $ gcloud iam service-accounts keys create ~/key.json \
   --iam-account my-vision-sa@${PROJECT_ID}.iam.gserviceaccount.com
 
+* Step 7: Next, install the Cloud Vision client library for Python. If you're using a local development 
+  environment, install/update the client library (including pip itself if necessary) with this command:
+
+  $ pip3 install -U pip google-cloud-vision
+
+  After it installs, you can import it by the following command.
+
+  $ python3 -c "import google.cloud.vision"
+
+* Step 8: Next to perform label detection, To do this, write a Python file into your IPython session or drop it 
+  into a local file such as main.py in your folder and run it normally. In the python file, create a Cloud 
+  Datastore client. Use the Cloud Datastore client to fetch information from Datastore about each photo. Also, 
+  create a Cloud Storage client. Create a new blob and upload the file's content. Create a Cloud Vision client 
+  using: 
+
+  vision_client = vision.ImageAnnotatorClient() 
+
+  Also, Create a Cloud Datastore client.Then for each new entity, create the Cloud Datastore key.
+  Construct the new entity using the key. Set dictionary values for entity keys blob_name, storage_public_url, 
+  timestamp, and joy. 
+
+## References :
+
+   [Vision API with Python](https://codelabs.developers.google.com/codelabs/cloud-vision-api-python/index.html?index=..%2F..index#0)
 
 
  
