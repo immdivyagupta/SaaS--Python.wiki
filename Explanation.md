@@ -1,4 +1,6 @@
-## Project Description: Exercise using Software as a Service: Python Google Cloud Vision sample for Google App Engine Flexible Environment for Label Detection
+## Project Description: 
+
+### Exercise using Software as a Service: Python Google Cloud Vision sample for Google App Engine Flexible Environment for Label Detection
 
 
 * **Step 1:** Sign in to Cloud Console and create a new project. Remember the project ID, a unique name across all Google Cloud projects, as it will be referred to later in this codelab as PROJECT_ID.
