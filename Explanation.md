@@ -1,5 +1,6 @@
 **Project Description:** Exercise using Software as a Service: Python Google Cloud Vision sample for Google App Engine Flexible Environment for Label Detection
 
+
 * Step 1: Sign in to Cloud Console and create a new project. Remember the project ID, a unique name across all Google Cloud projects, as it will be referred to later in this codelab as PROJECT_ID.
 
 * Step 2: Then activate Google Cloud Shell, Once connected to Cloud Shell, you should see that you are already authenticated and that the project is already set to your PROJECT_ID.
@@ -14,9 +15,34 @@
 
 * Step 5: Then we need to enable vision API either from cloud console or cloud shell. 
 
-From the Cloud Console, go to API Manager and select, "Library."
+  From the Cloud Console, go to API Manager and select, "Library."
 
-<img width="642" alt="Screen Shot 2020-05-06 at 9 33 35 AM" src="https://user-images.githubusercontent.com/49818828/81203460-d629c600-8f7c-11ea-8585-321828b00e11.png">
+  <img width="642" alt="Screen Shot 2020-05-06 at 9 33 35 AM" src="https://user-images.githubusercontent.com/49818828/81203460-d629c600-8f7c-11ea-8585-321828b00e11.png">
+
+  In the search bar, start typing, "vision," then select Vision API when it appears. It may look something like 
+  this as you're typing:
+   
+  <img width="621" alt="Screen Shot 2020-05-06 at 9 33 50 AM" src="https://user-images.githubusercontent.com/49818828/81203632-06716480-8f7d-11ea-8190-32f9da2f4556.png">
+
+  Select the Cloud Vision API to get the dialog you see below, then click the "Enable" button:
+
+  <img width="620" alt="Screen Shot 2020-05-06 at 9 34 00 AM" src="https://user-images.githubusercontent.com/49818828/81203764-2ef95e80-8f7d-11ea-8178-21c664488dad.png">
+
+* Step 6: Then we have to authorize API requests. For this, we can use gcloud commands in cloud shells. First you 
+  will set an environment variable with your PROJECT_ID which you will use throughout this codelab:
+  
+  export PROJECT_ID=$(gcloud config get-value core/project)
+
+  Next, you will create a new service account to access the Vision API by using:
+
+  gcloud iam service-accounts create my-vision-sa \
+  --display-name "my vision service account"
+
+  Next, you will create the private key credentials that your Python code will use to log in as your new service 
+  account. Create these credentials and save it as JSON file ~/key.json by using the following command:
+
+  gcloud iam service-accounts keys create ~/key.json \
+  --iam-account my-vision-sa@${PROJECT_ID}.iam.gserviceaccount.com
 
 
 
