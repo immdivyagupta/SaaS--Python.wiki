@@ -54,19 +54,9 @@
   $ python3 -c "import google.cloud.vision"
 
 * **Step 8:** Next to perform label detection, To do this, write a Python file into your IPython session or drop 
-  it into a local file such as main.py in your folder and run it normally. In the python file, create a Cloud 
-  Datastore client. Use the Cloud Datastore client to fetch information from Datastore about each photo. Also, 
-  create a Cloud Storage client. Create a new blob and upload the file's content. Create a Cloud Vision client 
-  using: 
-
-  vision_client = vision.ImageAnnotatorClient() 
-
-  Also, Create a Cloud Datastore client.Then for each new entity, create the Cloud Datastore key.
-  Construct the new entity using the key. Set dictionary values for entity keys blob_name, storage_public_url, 
-  timestamp, and joy. 
+  it into a local file such as main.py in your folder and run it normally. First we upload a photo from client-side, then we make a post request to the function upload_photo. In this function, we converted the photo into bitmap. We have used google vision library for implementing label detection functionality. First Create a Cloud Vision client and then use it to detect labels for our image. Multiple labels got detected and we made dictionaries of labels and value and made an array of the dictionary. Construct the new entity using the key. Then constructed the new entity using the key. Set dictionary values for entity keys blob_name, storage_public_url, timestamp, and description. Used the Cloud Datastore client to fetch information from Datastore about each photo. 
 
 ## References :
-
    [Vision API with Python](https://codelabs.developers.google.com/codelabs/cloud-vision-api-python/index.html?index=..%2F..index#0)
 
 
