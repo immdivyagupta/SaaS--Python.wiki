@@ -6,6 +6,8 @@ Exercise using Software as a Service: Google Cloud Vision API
 
 ### Group Members:
 
+Raksha Shenoy
+
 Subhangi Asati
 
 Savi Goyal
